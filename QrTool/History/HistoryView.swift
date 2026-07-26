@@ -6,7 +6,7 @@ struct HistoryView: View {
 
     @State private var kind: RecordKind = .scan
     @State private var query = ""
-    @State private var exportURL: URL?
+    @State private var showExport = false
     @State private var showClearConfirm = false
 
     private var items: [QRRecord] { store.list(kind, query: query) }
@@ -40,11 +40,11 @@ struct HistoryView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Button {
-                            export()
+                            showExport = true
                         } label: {
-                            Label("导出 CSV", systemImage: "square.and.arrow.up")
+                            Label("导出记录", systemImage: "square.and.arrow.up")
                         }
-                        .disabled(items.isEmpty)
+                        .disabled(store.records.isEmpty)
 
                         Button(role: .destructive) {
                             showClearConfirm = true
@@ -68,11 +68,9 @@ struct HistoryView: View {
                 }
                 Button("取消", role: .cancel) {}
             }
-            .sheet(item: Binding(
-                get: { exportURL.map { ShareItem(url: $0) } },
-                set: { if $0 == nil { exportURL = nil } }
-            )) { item in
-                ShareSheet(items: [item.url])
+            .sheet(isPresented: $showExport) {
+                ExportView(defaultScope: kind == .scan ? .scans : .generated)
+                    .environmentObject(store)
             }
         }
     }
@@ -81,7 +79,7 @@ struct HistoryView: View {
         List {
             ForEach(items) { record in
                 NavigationLink {
-                    QRDetailView(text: record.content)
+                    EditableRecordView(record: record)
                 } label: {
                     row(record)
                 }
@@ -124,9 +122,5 @@ struct HistoryView: View {
             .foregroundStyle(.secondary)
         }
         .padding(.vertical, 2)
-    }
-
-    private func export() {
-        exportURL = CSVExporter.writeTemp(items)
     }
 }

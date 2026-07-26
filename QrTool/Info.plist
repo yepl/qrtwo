@@ -41,6 +41,8 @@
     <string>用于从相册中选择图片识别其中的二维码。</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>用于把生成的二维码保存到相册。</string>
+    <key>NSContactsUsageDescription</key>
+    <string>用于把扫码识别到的电话号码预填到系统联系人编辑界面。</string>
 
     <!-- iOS 27 起 UIScene 生命周期是强制的，这段必须有 -->
     <key>UIApplicationSceneManifest</key>

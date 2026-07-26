@@ -29,6 +29,8 @@ struct ResultSheet: View {
                         .padding(16)
                         .liquidGlass(cornerRadius: 18)
 
+                    PhoneActionsView(content: record.content)
+
                     VStack(spacing: 12) {
                         if record.isURL {
                             Button {

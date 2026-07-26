@@ -32,15 +32,22 @@ struct RootView: View {
         .onAppear {
             if !settings.introShown { showIntro = true }
             DynamicShortcuts.refresh(from: store.records)
+            consumePendingAction()
         }
-        .onChange(of: router.pending) { _, action in
-            guard let action else { return }
-            handle(action)
-            router.pending = nil
+        .onChange(of: router.pending) { _, _ in
+            consumePendingAction()
         }
         .sheet(isPresented: $showIntro) {
             IntroSheet(onDone: { settings.introShown = true })
         }
+    }
+
+    /// 冷启动时 Quick Action 会早于 RootView 到达，必须在首次出现时主动消费。
+    /// 热启动仍由 onChange 触发；处理后清空可避免视图重建时重复执行。
+    private func consumePendingAction() {
+        guard let action = router.pending else { return }
+        handle(action)
+        router.pending = nil
     }
 
     private func handle(_ action: QuickAction) {

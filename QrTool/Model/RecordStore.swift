@@ -44,6 +44,10 @@ final class RecordStore: ObservableObject {
         records.first { $0.kind == kind }
     }
 
+    func record(id: QRRecord.ID) -> QRRecord? {
+        records.first { $0.id == id }
+    }
+
     // MARK: - 增删
 
     func add(_ kind: RecordKind, content: String, format: String = "") {
@@ -65,6 +69,18 @@ final class RecordStore: ObservableObject {
     func delete(_ record: QRRecord) {
         records.removeAll { $0.id == record.id }
         persist()
+    }
+
+    /// 修改原记录而不是新增一条，保留类型、格式和创建时间。
+    @discardableResult
+    func update(id: QRRecord.ID, content: String) -> Bool {
+        let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty,
+              let index = records.firstIndex(where: { $0.id == id }) else { return false }
+        guard records[index].content != text else { return true }
+        records[index].content = text
+        persist()
+        return true
     }
 
     func clear(_ kind: RecordKind) {

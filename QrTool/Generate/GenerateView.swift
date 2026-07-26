@@ -19,7 +19,9 @@ struct GenerateView: View {
                 if text.isEmpty {
                     emptyState
                 } else {
-                    QRDetailView(text: text)
+                    QRDetailView(text: $text) { value in
+                        store.addIfChanged(.generate, content: value)
+                    }
                         .toolbar { toolbarItems }
                 }
             }

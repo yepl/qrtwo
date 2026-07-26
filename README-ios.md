@@ -2,14 +2,19 @@
 
 Android 版的 Swift 重写。功能对齐:
 
-- 长按图标 → **扫一扫** / **生成二维码** 两个快捷方式,外加最近扫到的 2 条动态项
+- 长按图标 → **扫一扫** / **生成二维码** 两个快捷方式,外加最近扫到的 2 条动态项；冷/热启动都能正确路由
 - 三个 Tab:扫一扫 / 生成 / 记录
 - 相册选图识别、双指缩放、点击对焦、手电筒
-- 记录搜索、滑动删除、导出 CSV、二维码分享(系统面板里自带「存储图像」)
+- 扫码结果自动识别电话号码，支持呼叫、发信息、添加联系人和复制号码
+- 生成内容与记录详情可编辑、可局部选择复制
+- 按扫码/生成/全部范围导出 TXT、CSV、JSON 或带二维码图片的 PDF
+- 统一使用系统分享面板，可保存到文件或交给飞书等已安装的分享扩展
 
 **零第三方依赖**——扫码、识图、生成、存储全用系统框架。
 
 部署目标 iOS 17.0,UI 适配 iOS 26 / 27 的 Liquid Glass。
+
+新增功能的行为、隐私边界和验收用例见 [`FEATURES-v1.1.md`](FEATURES-v1.1.md)。
 
 ---
 
@@ -108,7 +113,8 @@ QrTool/
 ├── Model/
 │   ├── Record.swift
 │   ├── RecordStore.swift       JSON 持久层
-│   └── CSVExporter.swift
+│   ├── ContentDetector.swift   电话号码等语义识别
+│   └── Exporter.swift          TXT / CSV / JSON / PDF
 ├── Scan/
 │   ├── ScanView.swift
 │   ├── CameraSession.swift     AVFoundation
@@ -121,8 +127,12 @@ QrTool/
 │   └── Pasteboard.swift
 ├── History/
 │   └── HistoryView.swift
+├── Export/
+│   └── ExportView.swift        范围与格式选择
 └── UI/
     ├── Glass.swift             ← 唯一碰 iOS 26 API 的文件
+    ├── EditableRecordView.swift
+    ├── PhoneActionsView.swift
     └── ResultSheet.swift
 ```
 

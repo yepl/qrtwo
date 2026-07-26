@@ -33,8 +33,11 @@ struct ScanView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { camera.onFound = handleFound; camera.start() }
         .onDisappear { camera.stop() }
-        .sheet(item: $result) { record in
-            ResultSheet(record: record) { camera.resumeScanning() }
+        .sheet(item: $result, onDismiss: {
+            // 无论点按钮还是手势下滑，结果页真正消失后才恢复接收。
+            camera.resumeScanning()
+        }) { record in
+            ResultSheet(record: record)
         }
     }
 
@@ -138,8 +141,10 @@ struct ScanView: View {
     // MARK: - 行为
 
     private func handleFound(_ content: String, _ format: String) {
-        let record = QRRecord(kind: .scan, content: content, format: format)
-        store.add(.scan, content: content, format: format)
+        guard let record = store.add(.scan, content: content, format: format) else {
+            camera.resumeScanning()
+            return
+        }
         DynamicShortcuts.refresh(from: store.records)
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         result = record

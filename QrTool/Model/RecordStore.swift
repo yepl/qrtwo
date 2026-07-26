@@ -17,6 +17,11 @@ final class RecordStore: ObservableObject {
     private let maxRecords = 5000
 
     private let fileURL: URL
+    /// 串行落盘，避免“新增后立刻编辑”时两次异步写入乱序覆盖。
+    private let persistenceQueue = DispatchQueue(
+        label: "com.qrtool.records.persist",
+        qos: .utility
+    )
 
     init(fileName: String = "records.json") {
         let dir = (try? FileManager.default.url(
@@ -50,12 +55,15 @@ final class RecordStore: ObservableObject {
 
     // MARK: - 增删
 
-    func add(_ kind: RecordKind, content: String, format: String = "") {
+    @discardableResult
+    func add(_ kind: RecordKind, content: String, format: String = "") -> QRRecord? {
         let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return }
-        records.insert(QRRecord(kind: kind, content: text, format: format), at: 0)
+        guard !text.isEmpty else { return nil }
+        let record = QRRecord(kind: kind, content: text, format: format)
+        records.insert(record, at: 0)
         if records.count > maxRecords { records.removeLast(records.count - maxRecords) }
         persist()
+        return record
     }
 
     /// 和该类型最新一条相同就跳过，避免反复点快捷方式刷屏
@@ -104,7 +112,7 @@ final class RecordStore: ObservableObject {
         guard let data = try? encoder.encode(records) else { return }
         let url = fileURL
         // 编码在主线程（几百 KB，很快），落盘扔到后台，别卡 UI
-        DispatchQueue.global(qos: .utility).async {
+        persistenceQueue.async {
             // .atomic 保证要么写完整要么不动，中途被杀不会留半个损坏文件
             try? data.write(to: url, options: .atomic)
         }

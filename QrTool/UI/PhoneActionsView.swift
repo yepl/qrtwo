@@ -7,7 +7,6 @@ struct PhoneActionsView: View {
     let content: String
 
     @State private var contactToAdd: DetectedPhone?
-    @State private var copiedNumber: String?
 
     private var phones: [DetectedPhone] { ContentDetector.phones(in: content) }
 
@@ -36,13 +35,12 @@ struct PhoneActionsView: View {
                             actionButton("添加联系人", systemImage: "person.crop.circle.badge.plus") {
                                 contactToAdd = phone
                             }
-                            actionButton(
-                                copiedNumber == phone.id ? "已复制" : "复制号码",
-                                systemImage: copiedNumber == phone.id ? "checkmark" : "doc.on.doc"
-                            ) {
-                                Pasteboard.write(phone.displayNumber)
-                                copiedNumber = phone.id
-                            }
+                            CopyFeedbackButton(
+                                text: phone.displayNumber,
+                                title: "复制号码"
+                            )
+                            .font(.callout)
+                            .controlSize(.large)
                         }
                     }
 

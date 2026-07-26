@@ -32,7 +32,7 @@ targets:
         PRODUCT_NAME: QrTool
         PRODUCT_BUNDLE_IDENTIFIER: com.qrtool.app
         MARKETING_VERSION: "1.1"
-        CURRENT_PROJECT_VERSION: "3"
+        CURRENT_PROJECT_VERSION: "4"
         INFOPLIST_FILE: QrTool/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         # 1 = 只支持 iPhone

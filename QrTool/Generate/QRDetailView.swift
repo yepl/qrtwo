@@ -57,14 +57,7 @@ struct QRDetailView: View {
                 }
 
                 HStack(spacing: 12) {
-                    Button {
-                        Pasteboard.write(text)
-                    } label: {
-                        Label("复制全文", systemImage: "doc.on.doc")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .glassButton()
-                    .disabled(text.isEmpty)
+                    CopyFeedbackButton(text: text)
 
                     Button {
                         share()

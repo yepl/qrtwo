@@ -10,7 +10,6 @@ struct ResultSheet: View {
 
     @State private var draft: String
     @State private var savedContent: String
-    @State private var copied = false
     @State private var saved = false
 
     init(record: QRRecord) {
@@ -67,16 +66,7 @@ struct ResultSheet: View {
                             .glassButton(prominent: true)
                         }
 
-                        Button {
-                            Pasteboard.write(draft)
-                            copied = true
-                        } label: {
-                            Label(copied ? "已复制" : "复制内容",
-                                  systemImage: copied ? "checkmark" : "doc.on.doc")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .glassButton()
-                        .disabled(draft.isEmpty)
+                        CopyFeedbackButton(text: draft, title: "复制全文")
 
                         NavigationLink {
                             QRDetailView(text: draft)
@@ -101,7 +91,6 @@ struct ResultSheet: View {
             }
         }
         .onChange(of: draft) { _, newValue in
-            copied = false
             if newValue != savedContent {
                 saved = false
             }

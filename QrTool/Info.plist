@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleDisplayName</key>
+    <string>扫码工具</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>armv7</string>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+
+    <!-- 权限说明。缺了对应的 key，调用相机/相册时会直接崩，不是弹窗被拒 -->
+    <key>NSCameraUsageDescription</key>
+    <string>用于扫描二维码和条形码。</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>用于从相册中选择图片识别其中的二维码。</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>用于把生成的二维码保存到相册。</string>
+
+    <!-- iOS 27 起 UIScene 生命周期是强制的，这段必须有 -->
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+
+    <!-- 长按图标弹出的静态快捷方式。
+         type 要和 QuickActions.swift 里的常量一致。
+         iOS 长按最多显示 4 个，静态的排在动态的前面。 -->
+    <key>UIApplicationShortcutItems</key>
+    <array>
+        <dict>
+            <key>UIApplicationShortcutItemType</key>
+            <string>com.qrtool.action.scan</string>
+            <key>UIApplicationShortcutItemTitle</key>
+            <string>扫一扫</string>
+            <key>UIApplicationShortcutItemSubtitle</key>
+            <string>识别结果自动记录</string>
+            <key>UIApplicationShortcutItemIconType</key>
+            <string>UIApplicationShortcutIconTypeCapturePhoto</string>
+        </dict>
+        <dict>
+            <key>UIApplicationShortcutItemType</key>
+            <string>com.qrtool.action.generate</string>
+            <key>UIApplicationShortcutItemTitle</key>
+            <string>生成二维码</string>
+            <key>UIApplicationShortcutItemSubtitle</key>
+            <string>把剪贴板内容变成码</string>
+            <key>UIApplicationShortcutItemIconType</key>
+            <string>UIApplicationShortcutIconTypeBookmark</string>
+        </dict>
+    </array>
+</dict>
+</plist>

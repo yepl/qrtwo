@@ -1,4 +1,5 @@
 import AVFoundation
+import Combine
 import UIKit
 
 /// AVFoundation 扫码。用 `AVCaptureMetadataOutput` 而不是自己解图像 ——

@@ -1,5 +1,6 @@
 import AVFoundation
 import SwiftUI
+import UIKit
 
 /// 把 AVCaptureVideoPreviewLayer 包成 SwiftUI 视图。
 ///

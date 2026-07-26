@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// 二维码展示页：负责画码 + 保存 / 分享
 struct QRDetailView: View {

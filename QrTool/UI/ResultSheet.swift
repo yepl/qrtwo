@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// 扫码结果弹窗
 struct ResultSheet: View {

@@ -55,9 +55,12 @@ extension View {
         tint: Color?,
         interactive: Bool
     ) -> some View {
-        var glass: Glass = .regular
-        if let tint { glass = glass.tint(tint) }
-        if interactive { glass = glass.interactive() }
+        let glass: Glass = {
+            var result: Glass = .regular
+            if let tint { result = result.tint(tint) }
+            if interactive { result = result.interactive() }
+            return result
+        }()
 
         if let cornerRadius {
             self.glassEffect(glass, in: .rect(cornerRadius: cornerRadius))
